@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wide Angle Events & Photos | Premium Wedding Photography — Chennai</title>
+<meta name="description" content="Chennai's most trusted wedding photographers. Candid, cinematic, timeless. Led by Mr. Showkath Ali with 12+ years of experience capturing love stories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:        #C8A96E;
+  --gold-light:  #E2C98A;
+  --gold-pale:   #F5EDD8;
+  --ink:         #0C0C0C;
+  --ink-2:       #181818;
+  --ink-3:       #222222;
+  --white:       #FFFFFF;
+  --smoke:       #F8F5F0;
+  --mist:        #EDE8DE;
+  --stone:       #B0A898;
+  --font-serif:  'Cormorant Garamond', Georgia, serif;
+  --font-sans:   'Jost', system-ui, sans-serif;
+  --nav-h:       80px;
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body { font-family:var(--font-sans); background:var(--smoke); color:var(--ink); overflow-x:hidden; line-height:1.6; }
+img { display:block; max-width:100%; }
+a { text-decoration:none; color:inherit; }
+button { cursor:pointer; border:none; background:none; font-family:inherit; }
+
+/* ── LOADER ── */
+#loader {
+  position:fixed; inset:0; z-index:9999;
+  background:var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+  transition:opacity 0.7s ease, visibility 0.7s ease;
+}
+#loader.out { opacity:0; visibility:hidden; pointer-events:none; }
+.ld-logo {
+  font-family:var(--font-serif); font-size:clamp(1.6rem,4vw,2.8rem);
+  color:var(--gold); letter-spacing:0.35em; font-weight:300;
+  opacity:0; animation:ldRise 0.9s var(--ease-out) 0.3s forwards;
+}
+.ld-bar {
+  width:100px; height:1px; background:var(--gold);
+  transform:scaleX(0); transform-origin:left;
+  animation:ldBar 1.4s var(--ease-out) 0.5s forwards;
+}
+.ld-sub {
+  font-size:0.62rem; letter-spacing:0.32em; text-transform:uppercase;
+  color:rgba(255,255,255,0.25);
+  opacity:0; animation:ldRise 0.7s var(--ease-out) 0.8s forwards;
+}
+@keyframes ldRise { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes ldBar  { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+
+/* ══════════════════════════════════════════
+   NAVBAR — COMPLETELY REBUILT & CORRECTED
+══════════════════════════════════════════ */
+#navbar {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  height:var(--nav-h);
+  transition:background 0.4s ease, height 0.4s ease, border-color 0.4s ease;
+  background:transparent;
+  border-bottom:1px solid transparent;
+}
+#navbar.scrolled {
+  height:66px;
+  background:rgba(8,8,8,0.95);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-bottom-color:rgba(200,169,110,0.1);
+}
+/* inner flex row */
+.nav-container {
+  max-width:1380px; margin:0 auto; padding:0 52px;
+  height:100%;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+
+/* LOGO */
+.nav-logo { display:flex; flex-direction:column; gap:3px; flex-shrink:0; }
+.nav-logo-line1 {
+  font-family:var(--font-serif); font-size:1.42rem; font-weight:500;
+  color:var(--white); letter-spacing:0.05em; line-height:1; white-space:nowrap;
+}
+.nav-logo-line1 .amp { color:var(--gold); font-style:italic; }
+.nav-logo-line2 {
+  font-size:0.58rem; letter-spacing:0.3em; text-transform:uppercase;
+  color:rgba(255,255,255,0.3); font-weight:400;
+}
+
+/* CENTER LINKS */
+.nav-center { display:flex; align-items:center; }
+.nav-links {
+  display:flex; align-items:center; gap:2px; list-style:none;
+}
+.nav-links li a {
+  display:inline-block; padding:8px 13px;
+  font-size:0.76rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
+  color:rgba(255,255,255,0.65); border-radius:4px;
+  position:relative;
+  transition:color 0.25s;
+}
+.nav-links li a::after {
+  content:''; position:absolute; bottom:3px; left:13px; right:13px;
+  height:1px; background:var(--gold);
+  transform:scaleX(0); transform-origin:center;
+  transition:transform 0.3s var(--ease-out);
+}
+.nav-links li a:hover,
+.nav-links li a.active { color:var(--white); }
+.nav-links li a:hover::after,
+.nav-links li a.active::after { transform:scaleX(1); }
+
+/* RIGHT SIDE */
+.nav-right { display:flex; align-items:center; gap:18px; flex-shrink:0; }
+.nav-tel {
+  display:flex; align-items:center; gap:7px;
+  font-size:0.76rem; letter-spacing:0.04em;
+  color:rgba(255,255,255,0.5);
+  transition:color 0.25s;
+  white-space:nowrap;
+}
+.nav-tel:hover { color:var(--gold-light); }
+.nav-sep { width:1px; height:18px; background:rgba(255,255,255,0.1); }
+.nav-cta-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 20px; background:var(--gold); color:var(--ink);
+  border-radius:2px; font-size:0.7rem; font-weight:600;
+  letter-spacing:0.14em; text-transform:uppercase; white-space:nowrap;
+  transition:background 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+.nav-cta-btn:hover {
+  background:var(--gold-light); transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(200,169,110,0.28);
+}
+
+/* HAMBURGER */
+.nav-ham {
+  display:none; flex-direction:column; justify-content:center; gap:5px;
+  width:34px; height:34px; padding:4px; flex-shrink:0;
+}
+.nav-ham span {
+  display:block; height:1.5px; background:var(--white); border-radius:2px;
+  transition:transform 0.35s ease, opacity 0.25s ease;
+  transform-origin:center;
+}
+.nav-ham span:nth-child(3) { width:68%; }
+.nav-ham.is-open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+.nav-ham.is-open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.nav-ham.is-open span:nth-child(3) { width:100%; transform:translateY(-6.5px) rotate(-45deg); }
+
+/* ── DRAWER ── */
+#drawer {
+  position:fixed; top:0; right:0; width:min(360px,90vw); height:100dvh;
+  background:var(--ink-2); z-index:800;
+  transform:translateX(100%); transition:transform 0.45s var(--ease-out);
+  display:flex; flex-direction:column; padding:0;
+  border-left:1px solid rgba(200,169,110,0.08);
+}
+#drawer.is-open { transform:translateX(0); }
+.drawer-head {
+  height:var(--nav-h); display:flex; align-items:center; justify-content:flex-end;
+  padding:0 24px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  flex-shrink:0;
+}
+.drawer-close-btn {
+  width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.45); font-size:1.5rem; line-height:1;
+  transition:color 0.2s;
+}
+.drawer-close-btn:hover { color:var(--gold); }
+.drawer-body {
+  flex:1; overflow-y:auto; padding:40px 40px 0;
+  display:flex; flex-direction:column;
+}
+.drawer-nav { display:flex; flex-direction:column; gap:0; }
+.drawer-nav a {
+  display:block; padding:16px 0;
+  font-family:var(--font-serif); font-size:2rem; font-weight:300;
+  color:rgba(255,255,255,0.45); letter-spacing:0.02em;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  transition:color 0.25s, padding-left 0.25s;
+}
+.drawer-nav a:last-child { border-bottom:none; }
+.drawer-nav a:hover { color:var(--gold); padding-left:8px; }
+.drawer-foot {
+  padding:32px 40px 40px; flex-shrink:0;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.drawer-foot-tel {
+  font-size:0.72rem; color:rgba(255,255,255,0.3);
+  letter-spacing:0.06em; margin-bottom:6px;
+}
+.drawer-foot-num {
+  font-family:var(--font-serif); font-size:1.4rem; font-weight:300;
+  color:var(--gold); letter-spacing:0.04em; margin-bottom:20px;
+}
+.drawer-book-btn {
+  display:block; text-align:center; padding:13px;
+  background:var(--gold); color:var(--ink);
+  font-size:0.72rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase;
+  border-radius:2px; transition:background 0.25s;
+}
+.drawer-book-btn:hover { background:var(--gold-light); }
+#drawer-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:799;
+  opacity:0; visibility:hidden;
+  transition:opacity 0.4s ease, visibility 0.4s ease;
+}
+#drawer-overlay.is-open { opacity:1; visibility:visible; }
+
+/* ── HERO ── */
+#hero {
+  position:relative; min-height:100vh; min-height:100dvh;
+  display:flex; align-items:flex-end; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('https://www.wideangleevents.com/supp-files/images/slider-img.jpg') center/cover no-repeat;
+  animation:hZoom 16s ease-in-out infinite alternate;
+}
+@keyframes hZoom { from{transform:scale(1.02)} to{transform:scale(1.09)} }
+.hero-ov {
+  position:absolute; inset:0;
+  background:linear-gradient(160deg,rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.5) 45%,rgba(0,0,0,0.9) 100%);
+}
+.hero-content {
+  position:relative; z-index:2; width:100%;
+  max-width:1380px; margin:0 auto; padding:0 52px calc(var(--nav-h) + 56px);
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  background:rgba(200,169,110,0.1); border:1px solid rgba(200,169,110,0.28);
+  border-radius:100px; padding:7px 16px 7px 10px;
+  margin-bottom:28px;
+  opacity:0; animation:fadeUp 0.8s var(--ease-out) 2s forwards;
+}
+.eyebrow-dot {
+  width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(200,169,110,0.6)} 50%{box-shadow:0 0 0 5px rgba(200,169,110,0)} }
+.eyebrow-text {
+  font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold-light); font-weight:500;
+}
+.hero-h1 {
+  font-family:var(--font-serif); font-size:clamp(2.8rem,6.5vw,6.5rem);
+  font-weight:300; line-height:1.06; color:var(--white); max-width:800px;
+  opacity:0; animation:fadeUp 1s var(--ease-out) 2.2s forwards;
+}
+.hero-h1 em { font-style:italic; color:var(--gold-light); display:block; }
+.hero-sub {
+  font-size:1.02rem; font-weight:300; color:rgba(255,255,255,0.6);
+  max-width:460px; line-height:1.85; margin-top:22px;
+  opacity:0; animation:fadeUp 0.8s var(--ease-out) 2.45s forwards;
+}
+.hero-actions {
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-top:40px;
+  opacity:0; animation:fadeUp 0.8s var(--ease-out) 2.65s forwards;
+}
+.btn-pri {
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--gold); color:var(--ink);
+  padding:14px 30px; border-radius:2px;
+  font-size:0.76rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+  transition:background 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+.btn-pri:hover { background:var(--gold-light); transform:translateY(-3px); box-shadow:0 14px 36px rgba(200,169,110,0.28); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:9px;
+  color:rgba(255,255,255,0.68); font-size:0.76rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:500;
+  transition:color 0.25s;
+}
+.btn-ghost svg { transition:transform 0.3s; }
+.btn-ghost:hover { color:var(--gold-light); }
+.btn-ghost:hover svg { transform:translateX(5px); }
+.hero-stats {
+  position:absolute; right:52px; bottom:calc(var(--nav-h) + 56px); z-index:2;
+  display:flex; flex-direction:column; gap:24px;
+  opacity:0; animation:fadeLeft 0.8s var(--ease-out) 2.9s forwards;
+}
+.hstat { text-align:right; padding-right:18px; border-right:1px solid rgba(200,169,110,0.3); }
+.hstat-n { font-family:var(--font-serif); font-size:2.1rem; font-weight:300; color:var(--gold-light); line-height:1; }
+.hstat-l { font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.32); margin-top:4px; }
+.scroll-cue {
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%); z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:rgba(255,255,255,0.25); font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase;
+  animation:floatY 2.5s ease-in-out infinite;
+}
+.scroll-cue-line { width:1px; height:42px; background:linear-gradient(to bottom,rgba(200,169,110,0.5),transparent); }
+@keyframes fadeUp  { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeLeft{ from{opacity:0;transform:translateX(18px)} to{opacity:1;transform:translateX(0)} }
+@keyframes floatY  { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(9px)} }
+
+/* ── SECTIONS ── */
+.sec { padding:120px 0; }
+.sec-dark  { background:var(--ink); }
+.sec-white { background:var(--white); }
+.sec-smoke { background:var(--smoke); }
+.wrap { max-width:1380px; margin:0 auto; padding:0 52px; }
+
+/* tags + headings */
+.tag {
+  display:inline-flex; align-items:center; gap:12px;
+  font-size:0.67rem; font-weight:600; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:14px;
+}
+.tag::before { content:''; width:26px; height:1px; background:var(--gold); flex-shrink:0; }
+.tag-center { justify-content:center; }
+.h2 {
+  font-family:var(--font-serif); font-size:clamp(2rem,4vw,3.8rem);
+  font-weight:300; line-height:1.1; color:var(--ink);
+}
+.h2 em { font-style:italic; color:var(--gold); }
+.h2-light { color:var(--white); }
+.sub { font-size:0.96rem; color:var(--stone); line-height:1.82; max-width:500px; margin-top:14px; }
+.sub-light { color:rgba(255,255,255,0.36); }
+
+/* reveal */
+.r { opacity:0; transform:translateY(34px); transition:opacity 0.9s var(--ease-out),transform 0.9s var(--ease-out); }
+.r.in { opacity:1; transform:translateY(0); }
+.d1{transition-delay:0.1s} .d2{transition-delay:0.22s} .d3{transition-delay:0.34s} .d4{transition-delay:0.48s} .d5{transition-delay:0.62s}
+
+/* ── PROOF STRIP ── */
+#proof { background:var(--ink-2); padding:56px 0; border-top:1px solid rgba(200,169,110,0.07); }
+.proof-row { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; }
+.proof-item { flex:1; min-width:150px; text-align:center; padding:20px 40px; position:relative; }
+.proof-item+.proof-item::before {
+  content:''; position:absolute; left:0; top:15%; bottom:15%;
+  width:1px; background:rgba(200,169,110,0.12);
+}
+.proof-n { font-family:var(--font-serif); font-size:3rem; font-weight:300; color:var(--gold); line-height:1; }
+.proof-l { font-size:0.63rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-top:8px; }
+
+/* ── ABOUT ── */
+.about-grid { display:grid; grid-template-columns:5fr 6fr; gap:100px; align-items:center; }
+.about-img-wrap { position:relative; }
+.about-img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:2px; filter:grayscale(6%); transition:filter 0.6s; display:block; }
+.about-img:hover { filter:grayscale(0); }
+.about-badge {
+  position:absolute; bottom:-28px; right:-28px;
+  background:var(--gold); padding:26px 30px; border-radius:2px; text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.16);
+}
+.ab-n { font-family:var(--font-serif); font-size:2.8rem; font-weight:600; color:var(--ink); line-height:1; }
+.ab-t { font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-top:6px; line-height:1.4; }
+.about-body { font-size:1rem; color:#666; line-height:1.9; margin:18px 0; }
+.about-quote {
+  font-family:var(--font-serif); font-size:1.22rem; font-style:italic; font-weight:300;
+  color:var(--ink); border-left:2px solid var(--gold); padding:4px 0 4px 22px;
+  line-height:1.65; margin:26px 0;
+}
+.about-feats { display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; margin-top:26px; }
+.about-feat { display:flex; align-items:center; gap:9px; font-size:0.87rem; color:var(--ink); }
+.fdot { width:5px; height:5px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+
+/* ── SERVICES ── */
+.svcs-head { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; margin-bottom:60px; flex-wrap:wrap; }
+.svcs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--mist); }
+.svc {
+  background:var(--white); padding:50px 38px 44px;
+  position:relative; overflow:hidden;
+}
+.svc::before {
+  content:''; position:absolute; inset:0; background:var(--ink);
+  transform:scaleY(0); transform-origin:bottom;
+  transition:transform 0.55s var(--ease-out); z-index:0;
+}
+.svc:hover::before { transform:scaleY(1); }
+.svc-in { position:relative; z-index:1; }
+.svc-num { font-family:var(--font-serif); font-size:3.8rem; font-weight:300; color:var(--mist); line-height:1; margin-bottom:18px; transition:color 0.4s; }
+.svc:hover .svc-num { color:rgba(200,169,110,0.2); }
+.svc-name { font-family:var(--font-serif); font-size:1.45rem; font-weight:500; color:var(--ink); margin-bottom:12px; transition:color 0.4s; }
+.svc:hover .svc-name { color:var(--white); }
+.svc-desc { font-size:0.87rem; color:var(--stone); line-height:1.8; transition:color 0.4s; }
+.svc:hover .svc-desc { color:rgba(255,255,255,0.48); }
+.svc-arr { display:inline-flex; align-items:center; gap:7px; margin-top:26px; font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; font-weight:600; color:var(--gold); transition:gap 0.3s,color 0.4s; }
+.svc:hover .svc-arr { gap:13px; color:var(--gold-light); }
+.svc-arr svg { transition:transform 0.3s; }
+.svc:hover .svc-arr svg { transform:translateX(3px); }
+
+/* ── GALLERY ── */
+.gal-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:44px; flex-wrap:wrap; }
+.gal-link {
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); font-weight:500;
+  border-bottom:1px solid rgba(200,169,110,0.28); padding-bottom:3px;
+  transition:gap 0.3s,border-color 0.3s;
+}
+.gal-link:hover { gap:14px; border-color:var(--gold); }
+.gal-grid { display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:280px 280px; gap:4px; }
+.g-cell { overflow:hidden; cursor:pointer; position:relative; background:var(--ink-3); }
+.g-cell img { width:100%; height:100%; object-fit:cover; transition:transform 0.7s var(--ease-out),filter 0.4s; filter:brightness(0.85) saturate(0.8); }
+.g-cell:hover img { transform:scale(1.07); filter:brightness(1) saturate(1.1); }
+.g-cap { position:absolute; bottom:0; left:0; right:0; padding:18px; background:linear-gradient(transparent,rgba(0,0,0,0.65)); transform:translateY(100%); transition:transform 0.4s var(--ease-out); }
+.g-cell:hover .g-cap { transform:translateY(0); }
+.g-tag { font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-light); font-weight:500; }
+.g-cell:nth-child(1) { grid-column:span 5; grid-row:span 2; }
+.g-cell:nth-child(2) { grid-column:span 4; }
+.g-cell:nth-child(3) { grid-column:span 3; }
+.g-cell:nth-child(4) { grid-column:span 3; }
+.g-cell:nth-child(5) { grid-column:span 4; }
+
+/* ── PROCESS ── */
+.process-row { display:grid; grid-template-columns:repeat(4,1fr); position:relative; margin-top:68px; }
+.process-row::before { content:''; position:absolute; top:26px; left:12%; right:12%; height:1px; background:var(--mist); }
+.p-step { padding:0 24px; text-align:center; }
+.p-circ {
+  width:52px; height:52px; border-radius:50%; border:1px solid var(--mist); background:var(--white);
+  display:flex; align-items:center; justify-content:center; margin:0 auto 26px;
+  font-family:var(--font-serif); font-size:1rem; color:var(--gold);
+  position:relative; z-index:1;
+  transition:background 0.3s,border-color 0.3s,color 0.3s,box-shadow 0.3s;
+}
+.p-step:hover .p-circ { background:var(--gold); border-color:var(--gold); color:var(--white); box-shadow:0 8px 24px rgba(200,169,110,0.28); }
+.p-title { font-family:var(--font-serif); font-size:1.12rem; font-weight:500; color:var(--ink); margin-bottom:10px; }
+.p-desc { font-size:0.84rem; color:var(--stone); line-height:1.75; }
+
+/* ── TESTIMONIALS ── */
+.t-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:60px; }
+.t-card { background:var(--white); border:1px solid var(--mist); border-radius:2px; padding:38px 34px; transition:transform 0.4s var(--ease-out),box-shadow 0.4s; }
+.t-card:hover { transform:translateY(-7px); box-shadow:0 24px 56px rgba(0,0,0,0.07); }
+.t-stars { color:var(--gold); font-size:0.82rem; letter-spacing:3px; margin-bottom:18px; }
+.t-body { font-family:var(--font-serif); font-size:1.06rem; font-style:italic; font-weight:300; color:var(--ink); line-height:1.78; margin-bottom:26px; }
+.t-author { display:flex; align-items:center; gap:13px; }
+.t-av { width:42px; height:42px; border-radius:50%; background:var(--gold-pale); display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-size:1.05rem; color:var(--gold); flex-shrink:0; }
+.t-name { font-size:0.88rem; font-weight:600; color:var(--ink); }
+.t-sub  { font-size:0.7rem; color:var(--stone); margin-top:2px; }
+
+/* ── CTA ── */
+#cta-band { background:var(--ink-2); position:relative; overflow:hidden; padding:120px 0; }
+#cta-band::before { content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:700px; height:700px; background:radial-gradient(circle,rgba(200,169,110,0.06) 0%,transparent 65%); pointer-events:none; }
+.cta-inner { text-align:center; position:relative; z-index:1; }
+.cta-h { font-family:var(--font-serif); font-size:clamp(2.4rem,5vw,5rem); font-weight:300; color:var(--white); line-height:1.1; margin-bottom:18px; }
+.cta-h em { font-style:italic; color:var(--gold-light); }
+.cta-sub { font-size:0.96rem; color:rgba(255,255,255,0.36); max-width:420px; margin:0 auto 44px; line-height:1.82; }
+.cta-btns { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+.btn-cta-a { display:inline-block; padding:15px 38px; background:var(--gold); color:var(--ink); font-size:0.74rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; border-radius:2px; transition:background 0.25s,transform 0.2s,box-shadow 0.25s; }
+.btn-cta-a:hover { background:var(--gold-light); transform:translateY(-3px); box-shadow:0 14px 36px rgba(200,169,110,0.22); }
+.btn-cta-b { display:inline-block; padding:15px 38px; border:1px solid rgba(255,255,255,0.14); color:rgba(255,255,255,0.58); font-size:0.74rem; letter-spacing:0.15em; text-transform:uppercase; border-radius:2px; transition:border-color 0.25s,color 0.25s; }
+.btn-cta-b:hover { border-color:var(--gold); color:var(--gold); }
+
+/* ── CONTACT ── */
+.contact-grid { display:grid; grid-template-columns:5fr 7fr; gap:80px; align-items:start; }
+.c-item { display:flex; gap:16px; align-items:flex-start; margin-bottom:30px; }
+.c-ico { width:40px; height:40px; border:1px solid var(--mist); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:0.95rem; color:var(--gold); flex-shrink:0; transition:background 0.25s,border-color 0.25s; }
+.c-item:hover .c-ico { background:var(--gold); border-color:var(--gold); }
+.c-lbl { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--stone); margin-bottom:4px; }
+.c-val { font-size:0.9rem; color:var(--ink); font-weight:500; }
+.c-val a { color:inherit; transition:color 0.25s; }
+.c-val a:hover { color:var(--gold); }
+.c-socials { display:flex; gap:8px; margin-top:28px; }
+.c-soc { width:36px; height:36px; border:1px solid var(--mist); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:0.68rem; font-weight:700; color:var(--stone); transition:border-color 0.25s,color 0.25s; }
+.c-soc:hover { border-color:var(--gold); color:var(--gold); }
+
+/* form */
+.c-form { display:flex; flex-direction:column; gap:13px; }
+.f-row  { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.f-field input, .f-field textarea {
+  width:100%; background:var(--smoke); border:1px solid var(--mist); border-radius:2px;
+  padding:13px 15px; font-family:var(--font-sans); font-size:0.88rem; color:var(--ink); outline:none;
+  transition:border-color 0.25s,background 0.25s;
+}
+.f-field input:focus, .f-field textarea:focus { border-color:var(--gold); background:var(--white); }
+.f-field input::placeholder, .f-field textarea::placeholder { color:var(--stone); }
+.f-field textarea { resize:vertical; min-height:124px; }
+.f-btn {
+  align-self:flex-start; display:inline-flex; align-items:center; gap:9px;
+  background:var(--ink); color:var(--white);
+  padding:13px 34px; border-radius:2px; font-family:var(--font-sans);
+  font-size:0.74rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+  transition:background 0.25s,transform 0.2s;
+}
+.f-btn:hover { background:var(--gold); color:var(--ink); transform:translateY(-2px); }
+.f-ok { background:#e8f5ee; color:#2d7a50; padding:11px 15px; border-radius:2px; font-size:0.84rem; display:none; margin-top:4px; }
+.map-wrap { margin-top:68px; border-radius:2px; overflow:hidden; height:290px; }
+.map-wrap iframe { width:100%; height:100%; border:0; display:block; }
+
+/* ── FOOTER ── */
+#footer { background:#080808; padding:80px 0 0; }
+.f-top { display:grid; grid-template-columns:2fr 1fr 1fr 1.6fr; gap:60px; padding-bottom:60px; border-bottom:1px solid rgba(255,255,255,0.04); }
+.f-logo { font-family:var(--font-serif); font-size:1.35rem; font-weight:500; color:var(--white); letter-spacing:0.04em; margin-bottom:14px; }
+.f-logo span { color:var(--gold); font-style:italic; }
+.f-desc { font-size:0.84rem; color:rgba(255,255,255,0.28); line-height:1.8; max-width:250px; }
+.f-heading { font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:20px; }
+.f-list { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.f-list a { font-size:0.86rem; color:rgba(255,255,255,0.3); transition:color 0.25s; }
+.f-list a:hover { color:var(--gold); }
+.f-crow { font-size:0.84rem; color:rgba(255,255,255,0.28); margin-bottom:9px; }
+.f-crow a { color:inherit; transition:color 0.25s; }
+.f-crow a:hover { color:var(--gold); }
+.f-bottom { padding:26px 0; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.74rem; color:rgba(255,255,255,0.18); }
+.f-socs { display:flex; gap:8px; }
+.f-soc2 { width:32px; height:32px; border:1px solid rgba(255,255,255,0.07); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:0.66rem; font-weight:700; color:rgba(255,255,255,0.25); transition:border-color 0.25s,color 0.25s; }
+.f-soc2:hover { border-color:var(--gold); color:var(--gold); }
+
+/* ── LIGHTBOX ── */
+#lightbox { position:fixed; inset:0; z-index:9000; background:rgba(0,0,0,0.96); display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity 0.4s,visibility 0.4s; }
+#lightbox.show { opacity:1; visibility:visible; }
+#lightbox img { max-width:90vw; max-height:88vh; object-fit:contain; border-radius:2px; transform:scale(0.92); transition:transform 0.4s var(--ease-out); }
+#lightbox.show img { transform:scale(1); }
+.lb-x { position:absolute; top:22px; right:30px; font-size:1.8rem; color:rgba(255,255,255,0.35); transition:color 0.2s; line-height:1; }
+.lb-x:hover { color:var(--gold); }
+
+/* ══════════════════════
+   RESPONSIVE
+══════════════════════ */
+@media (max-width:1100px) {
+  .wrap { padding:0 36px; }
+  .nav-container { padding:0 36px; }
+  .nav-links li a { padding:8px 10px; }
+  .about-grid { gap:64px; }
+}
+@media (max-width:960px) {
+  .nav-links { display:none; }
+  .nav-tel, .nav-sep { display:none; }
+  .nav-cta-btn { display:none; }
+  .nav-ham { display:flex; }
+  .wrap { padding:0 28px; }
+  .nav-container { padding:0 28px; }
+  .about-grid { grid-template-columns:1fr 1fr; gap:52px; }
+  .svcs-grid { grid-template-columns:repeat(2,1fr); }
+  .gal-grid { grid-template-columns:repeat(2,1fr); grid-template-rows:auto; }
+  .g-cell { grid-column:span 1 !important; grid-row:span 1 !important; height:240px; }
+  .process-row { grid-template-columns:repeat(2,1fr); gap:36px; }
+  .process-row::before { display:none; }
+  .t-grid { grid-template-columns:repeat(2,1fr); }
+  .contact-grid { grid-template-columns:1fr 1fr; gap:48px; }
+  .f-top { grid-template-columns:1fr 1fr; gap:44px; }
+  .hero-stats { display:none; }
+}
+@media (max-width:640px) {
+  :root { --nav-h:64px; }
+  .sec { padding:80px 0; }
+  .wrap { padding:0 20px; }
+  .nav-container { padding:0 20px; }
+  .hero-content { padding:0 20px calc(var(--nav-h) + 40px); }
+  .hero-h1 { font-size:clamp(2.2rem,8vw,3rem); }
+  .about-grid { grid-template-columns:1fr; gap:48px; }
+  .about-badge { right:0; bottom:-16px; }
+  .about-feats { grid-template-columns:1fr; }
+  .svcs-grid { grid-template-columns:1fr; }
+  .process-row { grid-template-columns:1fr; }
+  .t-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; gap:44px; }
+  .f-row { grid-template-columns:1fr; }
+  .f-top { grid-template-columns:1fr; gap:32px; }
+  .proof-item+.proof-item::before { display:none; }
+  .svcs-head { flex-direction:column; align-items:flex-start; }
+  .gal-head { flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-label="Loading" role="status">
+  <div class="ld-logo">WIDE ANGLE</div>
+  <div class="ld-bar"></div>
+  <div class="ld-sub">Wedding Photography · Chennai</div>
+</div>
+
+<!-- DRAWER OVERLAY -->
+<div id="drawer-overlay" aria-hidden="true"></div>
+
+<!-- MOBILE DRAWER -->
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-head">
+    <button class="drawer-close-btn" id="drawerClose" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="drawer-body">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="#home"         class="dl">Home</a>
+      <a href="#about"        class="dl">About</a>
+      <a href="#services"     class="dl">Services</a>
+      <a href="#gallery"      class="dl">Gallery</a>
+      <a href="#process"      class="dl">Process</a>
+      <a href="#testimonials" class="dl">Stories</a>
+      <a href="#contact"      class="dl">Contact</a>
+    </nav>
+  </div>
+  <div class="drawer-foot">
+    <div class="drawer-foot-tel">Call / WhatsApp</div>
+    <div class="drawer-foot-num">+91 80562 56778</div>
+    <a href="#contact" class="drawer-book-btn dl">Book Your Session</a>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<header id="navbar" role="banner">
+  <div class="nav-container">
+
+    <!-- Logo -->
+    <a href="#home" class="nav-logo" aria-label="Wide Angle Events and Photos — Home">
+      <div class="nav-logo-line1">Wide Angle <span class="amp">&amp;</span> Photos</div>
+      <div class="nav-logo-line2">Wedding Photography · Chennai</div>
+    </a>
+
+    <!-- Center nav -->
+    <nav class="nav-center" aria-label="Primary navigation">
+      <ul class="nav-links" role="list">
+        <li><a href="#home"         class="nav-link active">Home</a></li>
+        <li><a href="#about"        class="nav-link">About</a></li>
+        <li><a href="#services"     class="nav-link">Services</a></li>
+        <li><a href="#gallery"      class="nav-link">Gallery</a></li>
+        <li><a href="#process"      class="nav-link">Process</a></li>
+        <li><a href="#testimonials" class="nav-link">Stories</a></li>
+        <li><a href="#contact"      class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Right side -->
+    <div class="nav-right">
+      <a href="tel:8056256778" class="nav-tel" aria-label="Call +91 80562 56778">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.8 19.79 19.79 0 01.07 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16z"/></svg>
+        +91 80562 56778
+      </a>
+      <div class="nav-sep" aria-hidden="true"></div>
+      <a href="#contact" class="nav-cta-btn">
+        Book Session
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <!-- Hamburger button -->
+      <button class="nav-ham" id="hamBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section id="home" aria-label="Hero — Wide Angle Events &amp; Photos">
+  <div id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-ov"  aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" aria-label="Chennai's premier wedding photographers">
+        <div class="eyebrow-dot" aria-hidden="true"></div>
+        <span class="eyebrow-text">Chennai's Premier Wedding Photographers</span>
+      </div>
+      <h1 class="hero-h1">
+        Every Love Story<br>
+        Deserves to be
+        <em>Immortalised</em>
+      </h1>
+      <p class="hero-sub">Candid, cinematic, and deeply personal wedding photography. We capture the emotions you'll want to relive for a lifetime.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-pri">
+          Book Your Session
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#gallery" class="btn-ghost">
+          View Our Work
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stats" aria-label="Studio highlights">
+      <div class="hstat"><div class="hstat-n">200+</div><div class="hstat-l">Happy Couples</div></div>
+      <div class="hstat"><div class="hstat-n">12+</div><div class="hstat-l">Years of Craft</div></div>
+      <div class="hstat"><div class="hstat-n">5★</div><div class="hstat-l">Google Rating</div></div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <div class="scroll-cue-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<div id="proof">
+  <div class="wrap">
+    <div class="proof-row">
+      <div class="proof-item r"><div class="proof-n">200+</div><div class="proof-l">Weddings Captured</div></div>
+      <div class="proof-item r d1"><div class="proof-n">12+</div><div class="proof-l">Years of Mastery</div></div>
+      <div class="proof-item r d2"><div class="proof-n">5★</div><div class="proof-l">Client Satisfaction</div></div>
+      <div class="proof-item r d3"><div class="proof-n">48h</div><div class="proof-l">Response Time</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="sec sec-white" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap r">
+        <img src="https://candyexpressphotography.com/wp-content/uploads/2024/04/indian-wedding-photoshoot-1-670x1024.jpg"
+             alt="Mr. Showkath Ali — Lead Photographer, Wide Angle Events &amp; Photos"
+             class="about-img" loading="lazy" width="600" height="750">
+        <div class="about-badge" aria-label="12 plus years of mastery">
+          <div class="ab-n">12+</div>
+          <div class="ab-t">Years of<br>Mastery</div>
+        </div>
+      </div>
+      <div class="r d2">
+        <div class="tag">Our Story</div>
+        <h2 class="h2" id="about-h">The Art of Capturing<br><em>Real Moments</em></h2>
+        <p class="about-body">Wide Angle Events &amp; Photos is Chennai's trusted wedding photography studio, led by <strong>Mr. Showkath Ali</strong>. For over a decade, we have turned fleeting glances, heartfelt tears, and joyful laughter into timeless visual narratives.</p>
+        <p class="about-body">We believe weddings are not just events — they are stories unfolding in real time. Our approach is quiet, observant, and deeply empathetic. We never intrude; we simply witness and preserve.</p>
+        <blockquote class="about-quote">"Every frame we take is a promise to you — that this beautiful moment will never be forgotten."</blockquote>
+        <div class="about-feats">
+          <div class="about-feat"><div class="fdot"></div><span>Candid &amp; Traditional Coverage</span></div>
+          <div class="about-feat"><div class="fdot"></div><span>Professional Editing Suite</span></div>
+          <div class="about-feat"><div class="fdot"></div><span>High-Resolution Delivery</span></div>
+          <div class="about-feat"><div class="fdot"></div><span>Friendly, Trusted Team</span></div>
+          <div class="about-feat"><div class="fdot"></div><span>Timely Album Dispatch</span></div>
+          <div class="about-feat"><div class="fdot"></div><span>Pan-Chennai Coverage</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sec sec-smoke" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="svcs-head">
+      <div class="r">
+        <div class="tag">What We Offer</div>
+        <h2 class="h2" id="svc-h">Our Signature<br><em>Services</em></h2>
+      </div>
+      <p class="sub r d2">Crafted for couples who believe their wedding deserves more than photographs — it deserves a visual legacy.</p>
+    </div>
+    <div class="svcs-grid">
+      <div class="svc r"><div class="svc-in"><div class="svc-num">01</div><div class="svc-name">Wedding Photography</div><p class="svc-desc">Full-day coverage from intimate morning rituals to the grand reception finale. Every ritual, every emotion, every glance.</p><div class="svc-arr">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div></div>
+      <div class="svc r d1"><div class="svc-in"><div class="svc-num">02</div><div class="svc-name">Candid Photography</div><p class="svc-desc">Unposed, raw, and genuine. We capture laughter, tearful embraces, and every authentic expression in between.</p><div class="svc-arr">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div></div>
+      <div class="svc r d2"><div class="svc-in"><div class="svc-num">03</div><div class="svc-name">Pre-Wedding Shoots</div><p class="svc-desc">Romantic, editorial, and uniquely yours. Curated at scenic Chennai locations or destinations you choose.</p><div class="svc-arr">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div></div>
+      <div class="svc r d1"><div class="svc-in"><div class="svc-num">04</div><div class="svc-name">Engagement &amp; Rituals</div><p class="svc-desc">Engagements, haldi, mehendi — all the intimate celebrations marking the beautiful beginning of forever.</p><div class="svc-arr">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div></div>
+      <div class="svc r d2"><div class="svc-in"><div class="svc-num">05</div><div class="svc-name">Cinematic Videography</div><p class="svc-desc">Wedding films that bring your story to life — colour-graded, thoughtfully edited, with a score that moves you.</p><div class="svc-arr">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div></div>
+      <div class="svc r d3"><div class="svc-in"><div class="svc-num">06</div><div class="svc-name">Premium Albums</div><p class="svc-desc">Heirloom-quality printed albums. Museum-grade paper, lay-flat binding, and luxurious covers built for generations.</p><div class="svc-arr">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec sec-dark" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div class="gal-head">
+      <div class="r">
+        <div class="tag" style="color:var(--gold-light);">Our Portfolio</div>
+        <h2 class="h2 h2-light" id="gal-h">Moments That<br><em>Last Forever</em></h2>
+      </div>
+      <a href="#contact" class="gal-link r d2">
+        Book a Session
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="gal-grid r" id="galleryGrid" aria-label="Wedding photography portfolio"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="sec sec-white" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="r" style="text-align:center;">
+      <div class="tag tag-center">How It Works</div>
+      <h2 class="h2" id="proc-h">A Seamless <em>Journey</em> Together</h2>
+    </div>
+    <div class="process-row">
+      <div class="p-step r d1"><div class="p-circ">01</div><div class="p-title">Enquire &amp; Connect</div><p class="p-desc">Reach out via call, WhatsApp, or our form. We respond within 24 hours to understand your vision.</p></div>
+      <div class="p-step r d2"><div class="p-circ">02</div><div class="p-title">Consultation</div><p class="p-desc">A detailed discussion — venues, timings, style, and the emotions you want captured forever.</p></div>
+      <div class="p-step r d3"><div class="p-circ">03</div><div class="p-title">The Big Day</div><p class="p-desc">Our team arrives early, blends into your celebrations, and captures every precious moment.</p></div>
+      <div class="p-step r d4"><div class="p-circ">04</div><div class="p-title">Delivery &amp; Albums</div><p class="p-desc">Edited photos in your private gallery within the agreed timeline. Premium albums crafted to order.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="sec sec-smoke" aria-labelledby="test-h">
+  <div class="wrap">
+    <div class="r" style="text-align:center;">
+      <div class="tag tag-center">Client Stories</div>
+      <h2 class="h2" id="test-h">What Our <em>Couples</em> Say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card r d1"><div class="t-stars" aria-label="5 star rating">★★★★★</div><p class="t-body">"Showkath and his team were simply extraordinary. They captured emotions we didn't even realise were happening. Our album is a treasure we will keep forever."</p><div class="t-author"><div class="t-av" aria-hidden="true">P</div><div><div class="t-name">Priya &amp; Karthik</div><div class="t-sub">Wedding · Rajdhani Convention, Chennai</div></div></div></div>
+      <div class="t-card r d2"><div class="t-stars" aria-label="5 star rating">★★★★★</div><p class="t-body">"The candid shots were beyond what we imagined. Every photograph tells a story. Truly the best investment we made for our wedding day."</p><div class="t-author"><div class="t-av" aria-hidden="true">A</div><div><div class="t-name">Ananya &amp; Rajan</div><div class="t-sub">Reception · ITC Grand Chola, Chennai</div></div></div></div>
+      <div class="t-card r d3"><div class="t-stars" aria-label="5 star rating">★★★★★</div><p class="t-body">"From pre-wedding shoot to the reception, Wide Angle delivered pure magic. Professional, punctual, and so warm to work with. Highly recommend!"</p><div class="t-author"><div class="t-av" aria-hidden="true">M</div><div><div class="t-name">Meera &amp; Suresh</div><div class="t-sub">Wedding · Sri Kapali Temple, Mylapore</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-band" aria-label="Call to action">
+  <div class="wrap">
+    <div class="cta-inner r">
+      <h2 class="cta-h">Your Wedding Day<br>Happens <em>Once.</em></h2>
+      <p class="cta-sub">Let's make sure every moment is preserved in its most beautiful, authentic form. Dates fill fast — check availability today.</p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn-cta-a">Check Availability</a>
+        <a href="tel:8056256778" class="btn-cta-b">Call Us Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec sec-white" aria-labelledby="con-h">
+  <div class="wrap">
+    <div class="r" style="margin-bottom:60px;">
+      <div class="tag">Get In Touch</div>
+      <h2 class="h2" id="con-h">Let's Begin Your <em>Story</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="r">
+        <div class="c-item"><div class="c-ico" aria-hidden="true">📍</div><div><div class="c-lbl">Studio Address</div><div class="c-val">11A Palayathan St, near Saint Thomas Mount<br>Railway Station, Ramapuram, Alandur,<br>Chennai, Tamil Nadu — 600016</div></div></div>
+        <div class="c-item"><div class="c-ico" aria-hidden="true">📞</div><div><div class="c-lbl">Call / WhatsApp</div><div class="c-val"><a href="tel:8056256778">+91 80562 56778</a></div></div></div>
+        <div class="c-item"><div class="c-ico" aria-hidden="true">✉</div><div><div class="c-lbl">Email</div><div class="c-val"><a href="mailto:wideangleevents@gmail.com">wideangleevents@gmail.com</a></div></div></div>
+        <div class="c-item"><div class="c-ico" aria-hidden="true">🕐</div><div><div class="c-lbl">Studio Hours</div><div class="c-val">Monday–Saturday: 10 AM – 7 PM<br>Sunday: By Appointment Only</div></div></div>
+        <div class="c-socials" aria-label="Social media">
+          <a href="#" class="c-soc" aria-label="Instagram">IG</a>
+          <a href="#" class="c-soc" aria-label="Facebook">FB</a>
+          <a href="#" class="c-soc" aria-label="WhatsApp">WA</a>
+          <a href="#" class="c-soc" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+      <div class="r d2">
+        <form class="c-form" id="contactForm" novalidate aria-label="Enquiry form">
+          <div class="f-row">
+            <div class="f-field"><input type="text" id="fi-name" placeholder="Your full name" required autocomplete="name" aria-label="Full name"></div>
+            <div class="f-field"><input type="email" id="fi-email" placeholder="Email address" required autocomplete="email" aria-label="Email address"></div>
+          </div>
+          <div class="f-row">
+            <div class="f-field"><input type="tel" id="fi-phone" placeholder="WhatsApp / Phone" autocomplete="tel" aria-label="Phone number"></div>
+            <div class="f-field"><input type="text" id="fi-date" placeholder="Wedding date (DD/MM/YYYY)" aria-label="Wedding date"></div>
+          </div>
+          <div class="f-field"><textarea id="fi-msg" placeholder="Tell us about your wedding — venue, city, guest count, and what matters most to you..." required aria-label="Your message"></textarea></div>
+          <button type="submit" class="f-btn">Send Enquiry <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <div class="f-ok" id="formOk" role="alert">✓ Thank you! We'll be in touch within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+    <div class="map-wrap r">
+      <iframe src="https://maps.google.com/maps?q=Saint+Thomas+Mount+Railway+Station+Chennai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              title="Wide Angle Events &amp; Photos studio location"
+              allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer" role="contentinfo">
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-logo">Wide Angle <span>&amp;</span> Photos</div>
+        <p class="f-desc">Chennai's most trusted wedding photographers, capturing timeless stories with artistry, empathy, and a creative eye since 2012.</p>
+      </div>
+      <div>
+        <div class="f-heading">Navigate</div>
+        <ul class="f-list" role="list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-heading">Services</div>
+        <ul class="f-list" role="list">
+          <li><a href="#services">Wedding Photography</a></li>
+          <li><a href="#services">Candid Coverage</a></li>
+          <li><a href="#services">Pre-Wedding Shoots</a></li>
+          <li><a href="#services">Videography</a></li>
+          <li><a href="#services">Premium Albums</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-heading">Contact</div>
+        <div class="f-crow">Ramapuram, Alandur, Chennai — 600016</div>
+        <div class="f-crow"><a href="tel:8056256778">+91 80562 56778</a></div>
+        <div class="f-crow"><a href="mailto:wideangleevents@gmail.com">wideangleevents@gmail.com</a></div>
+        <div class="f-crow">Mon–Sat: 10 AM – 7 PM</div>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2025 Wide Angle Events &amp; Photos. All rights reserved.</span>
+      <div class="f-socs" aria-label="Social links">
+        <a href="#" class="f-soc2" aria-label="Instagram">IG</a>
+        <a href="#" class="f-soc2" aria-label="Facebook">FB</a>
+        <a href="#" class="f-soc2" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-x" id="lbClose" aria-label="Close image">&times;</button>
+  <img id="lbImg" src="" alt="Wedding photo">
+</div>
+
+<script>
+/* ── Loader ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('out'), 2500);
+});
+
+/* ── Navbar: transparent → scrolled ── */
+const navbar = document.getElementById('navbar');
+const navLinkEls = document.querySelectorAll('.nav-link');
+
+function tickNav() {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  // Active link
+  const y = window.scrollY + parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h') || '80') + 40;
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (s.offsetTop <= y) cur = s.id;
+  });
+  navLinkEls.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}
+window.addEventListener('scroll', tickNav, { passive: true });
+tickNav();
+
+/* ── Smooth scroll ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h') || '80');
+    window.scrollTo({ top: el.offsetTop - offset, behavior: 'smooth' });
+    closeDrawer();
+  });
+});
+
+/* ── Drawer ── */
+const hamBtn   = document.getElementById('hamBtn');
+const drawer   = document.getElementById('drawer');
+const dOverlay = document.getElementById('drawer-overlay');
+const dClose   = document.getElementById('drawerClose');
+
+function openDrawer() {
+  drawer.classList.add('is-open');
+  dOverlay.classList.add('is-open');
+  hamBtn.classList.add('is-open');
+  hamBtn.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  drawer.classList.remove('is-open');
+  dOverlay.classList.remove('is-open');
+  hamBtn.classList.remove('is-open');
+  hamBtn.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+hamBtn.addEventListener('click', () => drawer.classList.contains('is-open') ? closeDrawer() : openDrawer());
+dOverlay.addEventListener('click', closeDrawer);
+dClose.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeLb(); } });
+
+/* ── Scroll reveal ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.r').forEach(el => ro.observe(el));
+
+/* ── Gallery ── */
+const photos = [
+  { src:'https://lh3.googleusercontent.com/gps-cs-s/APNQkAGJNsXAPX9wbDvPeXAtX1ANn0NBai3DZm9opuiVYnzIF0Cvp5_pzwrl7X5InXhVUCbutSXuPbIigOeKdUCzQ0rXtlmtfZk7_kxzAQWpI9fyBStSfVXH0ic5DSsh9RMKV9LvLKGA=s680-w680-h510-rw', tag:'Wedding' },
+  { src:'https://lh3.googleusercontent.com/gps-cs-s/APNQkAHMPaIw6msWi-Ytijv-3Bo6lumdL6aKnVVJZw-kT14O4gPkIgnxTQM8bYQkjB2U7hh58KFFIbmTjPxhz6BlNU_8PdCX8Ei0s7ZMfoVbopxaxNi7EnkUka1DK1jYtXZG41rRiE8GoQ=s680-w680-h510-rw', tag:'Candid' },
+  { src:'https://lh3.googleusercontent.com/gps-cs-s/APNQkAErPUo0HfZz3zL9bnUrJRVuK5240_M6RXHcqKpFYoM5hqvX_j5JeO2X37Und1Zeqy0rG6GFBXBJ1onjrJNrzsG_NIoI5lpxxsPwQsVHYaJcKMGbNpy1PtLyKk7tcUkhI9uG5Fj8M8Eavc4E=s680-w680-h510-rw', tag:'Ceremony' },
+  { src:'https://www.athiniphotos.in/wp-content/uploads/2022/11/MAHE5719a-scaled.jpg', tag:'Bridal' },
+  { src:'https://lh3.googleusercontent.com/p/AF1QipPxFq_OGJ_5fv-Q0n6PROnALH5fF7hl-jHHzUJZ=s680-w680-h510-rw', tag:'Reception' },
+];
+const gGrid = document.getElementById('galleryGrid');
+photos.forEach(p => {
+  const cell = document.createElement('div');
+  cell.className = 'g-cell';
+  cell.setAttribute('tabindex','0');
+  cell.setAttribute('role','button');
+  cell.setAttribute('aria-label', p.tag + ' — click to enlarge');
+  cell.innerHTML = `<img src="${p.src}" alt="${p.tag} photography by Wide Angle Events" loading="lazy"><div class="g-cap"><span class="g-tag">${p.tag}</span></div>`;
+  cell.addEventListener('click', () => openLb(p.src, p.tag));
+  cell.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); openLb(p.src, p.tag); } });
+  gGrid.appendChild(cell);
+});
+
+/* ── Lightbox ── */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+function openLb(src, alt) { lbImg.src = src; lbImg.alt = alt; lb.classList.add('show'); document.body.style.overflow = 'hidden'; }
+function closeLb() { lb.classList.remove('show'); document.body.style.overflow = ''; setTimeout(() => lbImg.src = '', 400); }
+document.getElementById('lbClose').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+/* ── Contact form ── */
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name  = document.getElementById('fi-name').value.trim();
+  const email = document.getElementById('fi-email').value.trim();
+  const msg   = document.getElementById('fi-msg').value.trim();
+  if (!name || !email || !msg || !email.includes('@')) return;
+  const ok = document.getElementById('formOk');
+  ok.style.display = 'block';
+  this.reset();
+  setTimeout(() => ok.style.display = 'none', 6000);
+});
+</script>
+</body>
+</html>
